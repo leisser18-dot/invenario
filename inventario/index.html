@@ -1060,7 +1060,7 @@ function renderReportes() {
     Object.keys(grupos).sort().reverse().forEach(function(key){
         var rs = grupos[key];
         var etiqueta = periodoEtiqueta(key, REPORTE_PERIODO);
-        var seriales = rs.map(function(r){ return String(r.serial || ('ID ' + r.id)); }).join(', ');
+        var seriales = rs.map(function(r){ var s = String(r.serial || ('ID ' + r.id)); var u = r.usuario ? String(r.usuario) : '-'; var e = r.estado ? String(r.estado) : '-'; return s + ' (' + u + ' / ' + e + ')'; }).join(', ');
         var tr = document.createElement('tr');
         tr.innerHTML = '<td>' + tcEsc(etiqueta) + '</td>' + '<td>' + rs.length + '</td>' + '<td>' + tcEsc(seriales) + '</td>';
         tbody.appendChild(tr);
