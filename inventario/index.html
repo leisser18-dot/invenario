@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Fibex ÔÇö Inventario</title>
+    <title>Fibex — Inventario</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -390,27 +390,26 @@ tbody tr:hover td { background: rgba(255,255,255,0.03); }
         <div><small>Inventario de Sistemas</small></div>
     </div>
     <div class="nav-section">Navegacion</div>
-    <div class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')"><span class="ico">­ƒôè</span> Dashboard <span class="badge" id="navTotal">0</span></div>
-    <div class="nav-item" data-page="equipos" onclick="showPage('equipos')"><span class="ico">­ƒÆ╗</span> Todos los Equipos</div>
+    <div class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')"><span class="ico">📊</span> Dashboard <span class="badge" id="navTotal">0</span></div>
+    <div class="nav-item" data-page="equipos" onclick="showPage('equipos')"><span class="ico">💻</span> Todos los Equipos</div>
     <div class="nav-section">Categorias</div>
-    <div class="nav-item" data-page="cat-desktop" onclick="filtrarCategoria('DESKTOP')"><span class="ico">­ƒûÑ´©Å</span> Desktop <span class="badge" id="catDesk">0</span></div>
-    <div class="nav-item" data-page="cat-laptop" onclick="filtrarCategoria('LAPTOP')"><span class="ico">­ƒÆ╗</span> Laptop <span class="badge" id="catLap">0</span></div>
-    <div class="nav-item" data-page="cat-celular" onclick="filtrarCategoria('CELULAR')"><span class="ico">­ƒô▒</span> Celular <span class="badge" id="catCel">0</span></div>
-    <div class="nav-item" data-page="cat-tablet" onclick="filtrarCategoria('TABLET')"><span class="ico">­ƒö│</span> Tablet <span class="badge" id="catTab">0</span></div>
-    <div class="nav-item" data-page="cat-impresoras" onclick="filtrarCategoria('IMPRESORA')"><span class="ico">­ƒû¿´©Å</span> Impresoras <span class="badge" id="catImp">0</span></div>
-    <div class="nav-item" data-page="cat-pantallas" onclick="filtrarCategoria('PANTALLA PUBLICITARIA')"><span class="ico">­ƒô║</span> Pantalla Publicitaria <span class="badge" id="catPan">0</span></div>
-    <div class="nav-item" data-page="cat-autopago" onclick="filtrarCategoria('AUTOPAGO')"><span class="ico">­ƒÅº</span> AutoPago <span class="badge" id="catAuto">0</span></div>
-    <div class="nav-item" data-page="cat-pdv" onclick="filtrarCategoria('PUNTOS DE VENTA')"><span class="ico">­ƒÅ¬</span> Puntos de Venta <span class="badge" id="catPdv">0</span></div>
+    <div class="nav-item" data-page="cat-desktop" onclick="filtrarCategoria('DESKTOP')"><span class="ico">🖥️</span> Desktop <span class="badge" id="catDesk">0</span></div>
+    <div class="nav-item" data-page="cat-laptop" onclick="filtrarCategoria('LAPTOP')"><span class="ico">💻</span> Laptop <span class="badge" id="catLap">0</span></div>
+    <div class="nav-item" data-page="cat-celular" onclick="filtrarCategoria('CELULAR')"><span class="ico">📱</span> Celular <span class="badge" id="catCel">0</span></div>
+    <div class="nav-item" data-page="cat-tablet" onclick="filtrarCategoria('TABLET')"><span class="ico">🔳</span> Tablet <span class="badge" id="catTab">0</span></div>
+    <div class="nav-item" data-page="cat-impresoras" onclick="filtrarCategoria('IMPRESORA')"><span class="ico">🖨️</span> Impresoras <span class="badge" id="catImp">0</span></div>
+    <div class="nav-item" data-page="cat-pantallas" onclick="filtrarCategoria('PANTALLA PUBLICITARIA')"><span class="ico">📺</span> Pantalla Publicitaria <span class="badge" id="catPan">0</span></div>
+    <div class="nav-item" data-page="cat-autopago" onclick="filtrarCategoria('AUTOPAGO')"><span class="ico">🏧</span> AutoPago <span class="badge" id="catAuto">0</span></div>
+    <div class="nav-item" data-page="cat-pdv" onclick="filtrarCategoria('PUNTOS DE VENTA')"><span class="ico">🏪</span> Puntos de Venta <span class="badge" id="catPdv">0</span></div>
     <div class="nav-section">Herramientas</div>
-    <div class="nav-item" data-page="graficos" onclick="showPage('graficos')"><span class="ico">­ƒôê</span> Estadisticas</div>
-    <div class="nav-item" data-page="reportes" onclick="showPage('reportes')"><span class="ico">R</span> Reportes</div>
-    <div class="nav-item" id="navImportar" onclick="document.getElementById('importFile').click()"><span class="ico">­ƒôÑ</span> Importar</div>
-    <div class="nav-item" onclick="exportarExcelConImagen()"><span class="ico">­ƒôè</span> Exportar Excel</div>
-    <div class="nav-item" id="navUsuarios" data-page="usuarios" onclick="showPage('usuarios')" style="display:none;"><span class="ico">­ƒæñ</span> Gestion de Usuarios</div>
-    <div class="nav-item" id="navCorreos" data-page="correos" onclick="showPage('correos')" style="display:none;"><span class="ico">Ô£ë´©Å</span> Correos Corporativos</div>
-    <div class="nav-item" id="navTuriCopy" data-page="turicopy" onclick="showPage('turicopy')"><span class="ico">­ƒº®</span> TuriCopy <span class="badge" id="tcBadgeTotal">0</span></div>
-    <div class="nav-item" onclick="abrirCambiarPass()"><span class="ico">­ƒöæ</span> Cambiar Contrasena</div>
-    <div class="nav-item" onclick="cerrarSesion()"><span class="ico">­ƒÜ¬</span> Cerrar Sesion</div>
+    <div class="nav-item" data-page="graficos" onclick="showPage('graficos')"><span class="ico">📈</span> Estadisticas</div>
+    <div class="nav-item" id="navImportar" onclick="document.getElementById('importFile').click()"><span class="ico">📥</span> Importar</div>
+    <div class="nav-item" onclick="exportarExcelConImagen()"><span class="ico">📊</span> Exportar Excel</div>
+    <div class="nav-item" id="navUsuarios" data-page="usuarios" onclick="showPage('usuarios')" style="display:none;"><span class="ico">👤</span> Gestion de Usuarios</div>
+    <div class="nav-item" id="navCorreos" data-page="correos" onclick="showPage('correos')" style="display:none;"><span class="ico">✉️</span> Correos Corporativos</div>
+    <div class="nav-item" id="navTuriCopy" data-page="turicopy" onclick="showPage('turicopy')"><span class="ico">🧩</span> TuriCopy <span class="badge" id="tcBadgeTotal">0</span></div>
+    <div class="nav-item" onclick="abrirCambiarPass()"><span class="ico">🔑</span> Cambiar Contrasena</div>
+    <div class="nav-item" onclick="cerrarSesion()"><span class="ico">🚪</span> Cerrar Sesion</div>
     <div class="spacer"></div>
     <div class="footer-info" id="currentDate"></div>
 </aside>
@@ -419,9 +418,9 @@ tbody tr:hover td { background: rgba(255,255,255,0.03); }
 <div class="main">
     <!-- mobile top bar -->
     <div style="display:none;align-items:center;gap:10px;margin-bottom:12px;" class="mobile-hamburger" id="mobileTopBar">
-        <button class="mobile-hamburger" onclick="toggleSidebar()" style="display:flex;">Ôÿ░</button>
+        <button class="mobile-hamburger" onclick="toggleSidebar()" style="display:flex;">☰</button>
         <span style="font-weight:700;">Fibex</span>
-        <button class="btn btn-primary btn-sm" style="margin-left:auto;" onclick="cargarDesdeNube(true)">­ƒöä</button>
+        <button class="btn btn-primary btn-sm" style="margin-left:auto;" onclick="cargarDesdeNube(true)">🔄</button>
     </div>
 
     <!-- PAGE: DASHBOARD -->
@@ -442,27 +441,27 @@ tbody tr:hover td { background: rgba(255,255,255,0.03); }
             <div class="search-wrap"><input type="text" id="busqueda" placeholder="Buscar por serial, usuario, ubicacion..." oninput="buscarDebounced()"></div>
             <div class="filter-group">
                 <button class="btn btn-primary btn-sm" onclick="nuevoActivo()">+ Nuevo</button>
-                <button id="btnBulkDelete" class="btn btn-red btn-sm" style="display:none;" onclick="eliminarSeleccionados()">­ƒùæ´©Å</button>
-                <button class="btn btn-ghost btn-sm" onclick="cargarDesdeNube(true)">­ƒöä</button>
+                <button id="btnBulkDelete" class="btn btn-red btn-sm" style="display:none;" onclick="eliminarSeleccionados()">🗑️</button>
+                <button class="btn btn-ghost btn-sm" onclick="cargarDesdeNube(true)">🔄</button>
             </div>
         </div>
         <div class="cat-tabs" id="catTabs">
             <div class="cat-tab active" data-cat="" onclick="setCategoria('')">Todos</div>
-            <div class="cat-tab" data-cat="DESKTOP" onclick="setCategoria('DESKTOP')">­ƒûÑ´©Å Desktop</div>
-            <div class="cat-tab" data-cat="LAPTOP" onclick="setCategoria('LAPTOP')">­ƒÆ╗ Laptop</div>
-            <div class="cat-tab" data-cat="CELULAR" onclick="setCategoria('CELULAR')">­ƒô▒ Celular</div>
-            <div class="cat-tab" data-cat="TABLET" onclick="setCategoria('TABLET')">­ƒö│ Tablet</div>
-            <div class="cat-tab" data-cat="IMPRESORA" onclick="setCategoria('IMPRESORA')">­ƒû¿´©Å Impresora</div>
-            <div class="cat-tab" data-cat="AUTOPAGO" onclick="setCategoria('AUTOPAGO')">­ƒÅº Autopago</div>
-            <div class="cat-tab" data-cat="PANTALLA PUBLICITARIA" onclick="setCategoria('PANTALLA PUBLICITARIA')">­ƒô║ Pantalla</div>
-            <div class="cat-tab" data-cat="PUNTOS DE VENTA" onclick="setCategoria('PUNTOS DE VENTA')">­ƒÅ¬ Puntos de Venta</div>
+            <div class="cat-tab" data-cat="DESKTOP" onclick="setCategoria('DESKTOP')">🖥️ Desktop</div>
+            <div class="cat-tab" data-cat="LAPTOP" onclick="setCategoria('LAPTOP')">💻 Laptop</div>
+            <div class="cat-tab" data-cat="CELULAR" onclick="setCategoria('CELULAR')">📱 Celular</div>
+            <div class="cat-tab" data-cat="TABLET" onclick="setCategoria('TABLET')">🔳 Tablet</div>
+            <div class="cat-tab" data-cat="IMPRESORA" onclick="setCategoria('IMPRESORA')">🖨️ Impresora</div>
+            <div class="cat-tab" data-cat="AUTOPAGO" onclick="setCategoria('AUTOPAGO')">🏧 Autopago</div>
+            <div class="cat-tab" data-cat="PANTALLA PUBLICITARIA" onclick="setCategoria('PANTALLA PUBLICITARIA')">📺 Pantalla</div>
+            <div class="cat-tab" data-cat="PUNTOS DE VENTA" onclick="setCategoria('PUNTOS DE VENTA')">🏪 Puntos de Venta</div>
         </div>
         <div class="table-wrap" id="tableWrap">
             <table>
                 <thead>
                     <tr id="header_main">
                         <th class="sticky-check" id="thSel"><input type="checkbox" id="selectAll" onchange="toggleAllChecks(this)" style="accent-color:var(--primary);"></th>
-                        <th class="sticky-type" onclick="ordenarPor('tipo')">TIPO Ôåò</th>
+                        <th class="sticky-type" onclick="ordenarPor('tipo')">TIPO ↕</th>
                         <th colspan="24" id="info_span_tech" style="text-align:center;background:var(--surface-2);font-size:9px;color:var(--text-3);">INFORMACION TECNICA Y LOCALIZACION</th>
                         <th class="sticky-action">GESTION</th>
                     </tr>
@@ -544,7 +543,7 @@ tbody tr:hover td { background: rgba(255,255,255,0.03); }
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button class="btn btn-green" id="btnNuevoCorreo" onclick="abrirModalNuevoCorreo()">+ Nuevo Correo</button>
-                <button class="btn btn-primary" onclick="exportarCorreosExcel()">­ƒôè Exportar Excel</button>
+                <button class="btn btn-primary" onclick="exportarCorreosExcel()">📊 Exportar Excel</button>
             </div>
         </div>
         <div class="toolbar">
@@ -559,7 +558,7 @@ tbody tr:hover td { background: rgba(255,255,255,0.03); }
                     <th>SEDE</th>
                     <th>DEPARTAMENTO</th>
                     <th>CORREO CORPORATIVO</th>
-                    <th>CONTRASE├æA</th>
+                    <th>CONTRASEÑA</th>
                     <th>FECHA DE REGISTRO</th>
                     <th>ACCIONES</th>
                 </tr></thead>
@@ -577,9 +576,9 @@ tbody tr:hover td { background: rgba(255,255,255,0.03); }
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button class="btn btn-green" onclick="abrirModalTuriCopy()">+ Nuevo Registro</button>
-                <button class="btn btn-ghost" id="tcBtnImportar" onclick="document.getElementById('tcImportFile').click()">­ƒôÑ Importar</button>
-                <button class="btn btn-primary" onclick="exportarTuriCopyExcel()">­ƒôè Exportar Excel</button>
-                <button class="btn btn-ghost" onclick="cargarTuriCopy(true)">­ƒöä</button>
+                <button class="btn btn-ghost" id="tcBtnImportar" onclick="document.getElementById('tcImportFile').click()">📥 Importar</button>
+                <button class="btn btn-primary" onclick="exportarTuriCopyExcel()">📊 Exportar Excel</button>
+                <button class="btn btn-ghost" onclick="cargarTuriCopy(true)">🔄</button>
             </div>
         </div>
         <div class="toolbar">
@@ -587,9 +586,9 @@ tbody tr:hover td { background: rgba(255,255,255,0.03); }
         </div>
         <div class="cat-tabs" id="tcCatTabs">
             <div class="cat-tab active" data-cat="" onclick="setCategoriaTuriCopy('')">Todos</div>
-            <div class="cat-tab" data-cat="Desktop" onclick="setCategoriaTuriCopy('Desktop')">­ƒûÑ´©Å Desktop</div>
-            <div class="cat-tab" data-cat="Laptop" onclick="setCategoriaTuriCopy('Laptop')">­ƒÆ╗ Laptop</div>
-            <div class="cat-tab" data-cat="Impresora" onclick="setCategoriaTuriCopy('Impresora')">­ƒû¿´©Å Impresora</div>
+            <div class="cat-tab" data-cat="Desktop" onclick="setCategoriaTuriCopy('Desktop')">🖥️ Desktop</div>
+            <div class="cat-tab" data-cat="Laptop" onclick="setCategoriaTuriCopy('Laptop')">💻 Laptop</div>
+            <div class="cat-tab" data-cat="Impresora" onclick="setCategoriaTuriCopy('Impresora')">🖨️ Impresora</div>
         </div>
         <div class="table-wrap">
             <table>
@@ -606,29 +605,6 @@ tbody tr:hover td { background: rgba(255,255,255,0.03); }
                     <th>ACCIONES</th>
                 </tr></thead>
                 <tbody id="tcTable"></tbody>
-            </table>
-        </div>
-    </div>
-    <!-- PAGE: REPORTES -->
-    <div class="page" id="page-reportes" style="display:none;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-            <div>
-                <div style="font-size:18px;font-weight:700;">Reportes</div>
-                <div style="font-size:11px;color:var(--text-3);margin-top:2px;">Ultimos equipos registrados, agrupados por semana o por mes</div>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-ghost" id="repPeriodoSemana" onclick="setReportPeriodo('semana')">Semana</button>
-                <button class="btn btn-ghost" id="repPeriodoMes" onclick="setReportPeriodo('mes')">Mes</button>
-            </div>
-        </div>
-        <div class="table-wrap">
-            <table>
-                <thead><tr>
-                    <th>PERIODO</th>
-                    <th>CANTIDAD</th>
-                    <th>REGISTROS</th>
-                </tr></thead>
-                <tbody id="repTable"></tbody>
             </table>
         </div>
     </div>
@@ -649,7 +625,7 @@ tbody tr:hover td { background: rgba(255,255,255,0.03); }
         <div class="login-error" id="opcError"></div>
         <div class="modal-actions">
             <button class="btn btn-ghost" onclick="cerrarModalOpcion()">Cancelar</button>
-            <button class="btn btn-primary" onclick="guardarOpcion()">­ƒÆ¥ Guardar</button>
+            <button class="btn btn-primary" onclick="guardarOpcion()">💾 Guardar</button>
         </div>
     </div>
 </div>
@@ -664,8 +640,8 @@ tbody tr:hover td { background: rgba(255,255,255,0.03); }
         <div class="modal-actions">
             <button class="btn btn-ghost" onclick="cerrarModal()">Cerrar</button>
             <button id="btnDelete" class="btn btn-red" style="display:none;" onclick="eliminarRegistro()">Eliminar</button>
-            <button class="btn btn-primary" onclick="guardarRegistro()">­ƒÆ¥ Guardar</button>
-            <button class="btn btn-accent" onclick="generarActaWord()">­ƒôØ Acta</button>
+            <button class="btn btn-primary" onclick="guardarRegistro()">💾 Guardar</button>
+            <button class="btn btn-accent" onclick="generarActaWord()">📝 Acta</button>
         </div>
     </div>
 </div>
@@ -674,7 +650,7 @@ tbody tr:hover td { background: rgba(255,255,255,0.03); }
 <div id="modalPass" class="modal">
     <div class="modal-box">
         <button class="close-btn" onclick="cerrarModalPass()">&times;</button>
-        <h3>­ƒöæ Cambiar Contrasena</h3>
+        <h3>🔑 Cambiar Contrasena</h3>
         <p style="font-size:11px;color:var(--text-3);margin:-6px 0 14px;" id="passUserEmail"></p>
         <input type="password" id="passActual" placeholder="Contrasena actual" autocomplete="current-password" onkeydown="if(event.key==='Enter')guardarContrasena()">
         <input type="password" id="passNueva" placeholder="Nueva contrasena" autocomplete="new-password" onkeydown="if(event.key==='Enter')guardarContrasena()">
@@ -682,7 +658,7 @@ tbody tr:hover td { background: rgba(255,255,255,0.03); }
         <div class="login-error" id="passError"></div>
         <div class="modal-actions">
             <button class="btn btn-ghost" onclick="cerrarModalPass()">Cancelar</button>
-            <button class="btn btn-primary" onclick="guardarContrasena()">­ƒÆ¥ Guardar</button>
+            <button class="btn btn-primary" onclick="guardarContrasena()">💾 Guardar</button>
         </div>
     </div>
 </div>
@@ -701,7 +677,7 @@ tbody tr:hover td { background: rgba(255,255,255,0.03); }
         </div>
         <div class="modal-actions">
             <button class="btn btn-ghost" onclick="cerrarModalUsuario()">Cancelar</button>
-            <button class="btn btn-primary" onclick="guardarUsuario()">­ƒÆ¥ Guardar</button>
+            <button class="btn btn-primary" onclick="guardarUsuario()">💾 Guardar</button>
         </div>
     </div>
 </div>
@@ -724,7 +700,7 @@ tbody tr:hover td { background: rgba(255,255,255,0.03); }
         <div class="login-error" id="correoError"></div>
         <div class="modal-actions">
             <button class="btn btn-ghost" onclick="cerrarModalCorreo()">Cancelar</button>
-            <button class="btn btn-primary" onclick="guardarCorreo()">­ƒÆ¥ Guardar</button>
+            <button class="btn btn-primary" onclick="guardarCorreo()">💾 Guardar</button>
         </div>
     </div>
 </div>
@@ -769,7 +745,7 @@ tbody tr:hover td { background: rgba(255,255,255,0.03); }
         <div class="modal-actions">
             <button class="btn btn-ghost" onclick="cerrarModalTuriCopy()">Cancelar</button>
             <button id="tcBtnDelete" class="btn btn-red" style="display:none;" onclick="eliminarTuriCopyActual()">Eliminar</button>
-            <button class="btn btn-primary" onclick="guardarTuriCopy()">­ƒÆ¥ Guardar</button>
+            <button class="btn btn-primary" onclick="guardarTuriCopy()">💾 Guardar</button>
         </div>
     </div>
 </div>
@@ -832,6 +808,8 @@ function renderTablaCorreos() {
     var tb = document.getElementById('correosTable');
     if (!tb) return;
     var adm = esAdmin();
+    if (!CORREOS_LISTA.length) { tb.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--text-3);padding:30px;">No hay correos corporativos registrados.</td></tr>'; return; }
+    tb.innerHTML = CORREOS_LISTA.map(function(c) {
     var buscar = (document.getElementById('correosBusqueda') ? document.getElementById('correosBusqueda').value : '').toUpperCase();
     var lista = CORREOS_LISTA.filter(function(c) {
         if (!buscar) return true;
@@ -841,7 +819,7 @@ function renderTablaCorreos() {
     if (!lista.length) { tb.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--text-3);padding:30px;">No se encontraron coincidencias.</td></tr>'; return; }
     tb.innerHTML = lista.map(function(c) {
         var del = adm ? '<button class="btn btn-sm btn-user-delete" onclick="eliminarCorreo(' + c.id + ')">Eliminar</button>' : '';
-        var pass = c.contrasena ? '<span class="correo-pass" id="pass_' + c.id + '">ÔÇóÔÇóÔÇóÔÇóÔÇóÔÇóÔÇóÔÇó</span> <button class="btn btn-sm btn-ghost" onclick="togglePassCorreo(' + c.id + ')">­ƒæü</button>' : '-';
+        var pass = c.contrasena ? '<span class="correo-pass" id="pass_' + c.id + '">••••••••</span> <button class="btn btn-sm btn-ghost" onclick="togglePassCorreo(' + c.id + ')">👁</button>' : '-';
         var fecha = fmtFecha(c.last_update);
         return '<tr>' +
             '<td>' + (c.nombre || '-') + '</td>' +
@@ -860,7 +838,7 @@ function togglePassCorreo(id) {
     var c = CORREOS_LISTA.find(function(x){ return x.id === id; });
     var el = document.getElementById('pass_' + id);
     if (!c || !el) return;
-    el.innerText = (el.innerText.indexOf('ÔÇó') === 0) ? c.contrasena : 'ÔÇóÔÇóÔÇóÔÇóÔÇóÔÇóÔÇóÔÇó';
+    el.innerText = (el.innerText.indexOf('•') === 0) ? c.contrasena : '••••••••';
 }
 function abrirModalNuevoCorreo() {
     if (!ES_WORKER) { toast('Solo disponible en la web', 'error'); return; }
@@ -1002,69 +980,6 @@ async function cargarTuriCopy(forzar) {
 function tcBadge() {
     var b = document.getElementById('tcBadgeTotal');
     if (b) b.textContent = TC_LISTA.length;
-}
-// ===== MODULO REPORTES =====
-var REPORTE_PERIODO = 'semana';
-var REPORTE_REGISTROS = [];
-function setReportPeriodo(p) {
-    REPORTE_PERIODO = p || 'semana';
-    var b1 = document.getElementById('repPeriodoSemana');
-    var b2 = document.getElementById('repPeriodoMes');
-    if (b1) b1.classList.toggle('active', REPORTE_PERIODO === 'semana');
-    if (b2) b2.classList.toggle('active', REPORTE_PERIODO === 'mes');
-    renderReportes();
-}
-function inicioSemanaISO(iso) {
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return null;
-    var day = (d.getDay() + 6) % 7;
-    d.setDate(d.getDate() - day);
-    d.setHours(0,0,0,0);
-    return d.toISOString().slice(0,10);
-}
-function periodoEtiqueta(key, periodo) {
-    if (periodo === 'semana') {
-        var s = new Date(key + 'T00:00:00Z');
-        var e = new Date(s.getTime() + 6*24*3600*1000);
-        return s.toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric'}) + ' - ' + e.toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric'});
-    } else {
-        return new Date(key + '-01').toLocaleDateString('es-CO',{month:'long',year:'numeric'});
-    }
-}
-async function cargarReportes() {
-    if (!ES_WORKER) { toast('Solo disponible en el web','info'); return; }
-    try {
-        var r = await apiTuriCopy('listar', {});
-        if (r.ok) { REPORTE_REGISTROS = r.registros || []; renderReportes(); }
-    } catch(e) { toast('Error de conexion','error'); }
-}
-function renderReportes() {
-    var tbody = document.getElementById('repTable');
-    if (!tbody) return;
-    tbody.innerHTML = '';
-    var grupos = {};
-    REPORTE_REGISTROS.forEach(function(r){
-        if (!r || !r.last_update) return;
-        var iso = r.last_update;
-        var d = new Date(iso);
-        if (isNaN(d.getTime())) return;
-        var key;
-        if (REPORTE_PERIODO === 'semana') {
-            key = inicioSemanaISO(iso);
-        } else {
-            key = iso.slice(0,7);
-        }
-        if (!grupos[key]) grupos[key] = [];
-        grupos[key].push(r);
-    });
-    Object.keys(grupos).sort().reverse().forEach(function(key){
-        var rs = grupos[key];
-        var etiqueta = periodoEtiqueta(key, REPORTE_PERIODO);
-        var seriales = rs.map(function(r){ var s = String(r.serial || ('ID ' + r.id)); var u = r.usuario ? String(r.usuario) : '-'; var e = r.estado ? String(r.estado) : '-'; return s + ' (' + u + ' / ' + e + ')'; }).join(', ');
-        var tr = document.createElement('tr');
-        tr.innerHTML = '<td>' + tcEsc(etiqueta) + '</td>' + '<td>' + rs.length + '</td>' + '<td>' + tcEsc(seriales) + '</td>';
-        tbody.appendChild(tr);
-    });
 }
 function setCategoriaTuriCopy(cat) {
     TC_CAT = cat || '';
@@ -1280,7 +1195,7 @@ function tcCategoriaExcel(v) {
 function tcEstadoExcel(v) {
     var s = String(v || '').trim().toLowerCase();
     if (!s) return '';
-    if (s.indexOf('fuera') >= 0 || s.indexOf('da├▒') >= 0 || s.indexOf('dan') >= 0) return 'Fuera de servicio';
+    if (s.indexOf('fuera') >= 0 || s.indexOf('dañ') >= 0 || s.indexOf('dan') >= 0) return 'Fuera de servicio';
     if (s.indexOf('revisi') >= 0 || s.indexOf('pendi') >= 0) return 'En revision';
     if (s.indexOf('oper') === 0 || s.indexOf('acti') === 0) return 'Operativo';
     return String(v).trim();
@@ -1355,13 +1270,13 @@ function renderizarOpciones() {
     var lU = document.getElementById('opcListUbicaciones');
     var lS = document.getElementById('opcListSedes');
     var lD = document.getElementById('opcListDepartamentos');
-    if (lU) lU.innerHTML = Object.keys(ubis).map(function(u){ return '<div class="opc-item"><span class="opc-label">'+u+'<span class="opc-count">'+ubis[u].length+' sedes</span></span><button class="opc-del" onclick="eliminarOpcion(\'ubicacion\',\''+u+'\')">Ô£ò</button></div>'; }).join('') || '<div class="opc-empty">Sin estados</div>';
+    if (lU) lU.innerHTML = Object.keys(ubis).map(function(u){ return '<div class="opc-item"><span class="opc-label">'+u+'<span class="opc-count">'+ubis[u].length+' sedes</span></span><button class="opc-del" onclick="eliminarOpcion(\'ubicacion\',\''+u+'\')">✕</button></div>'; }).join('') || '<div class="opc-empty">Sin estados</div>';
     if (lS) {
         var html = '';
-        Object.keys(ubis).forEach(function(u){ ubis[u].forEach(function(s){ html += '<div class="opc-item"><span class="opc-label">'+s+'<span class="opc-count">'+u+'</span></span><button class="opc-del" onclick="eliminarOpcion(\'sede\',\''+s+'\',\''+u+'\')">Ô£ò</button></div>'; }); });
+        Object.keys(ubis).forEach(function(u){ ubis[u].forEach(function(s){ html += '<div class="opc-item"><span class="opc-label">'+s+'<span class="opc-count">'+u+'</span></span><button class="opc-del" onclick="eliminarOpcion(\'sede\',\''+s+'\',\''+u+'\')">✕</button></div>'; }); });
         lS.innerHTML = html || '<div class="opc-empty">Sin sedes</div>';
     }
-    if (lD) lD.innerHTML = deps.map(function(d, i){ var up = i > 0 ? '<button class="opc-move" title="Subir" onclick="moverDepartamento(\''+d+'\',\'up\')">Ôåæ</button>' : '<span class="opc-move-dis"></span>'; var dn = i < deps.length - 1 ? '<button class="opc-move" title="Bajar" onclick="moverDepartamento(\''+d+'\',\'down\')">Ôåô</button>' : '<span class="opc-move-dis"></span>'; return '<div class="opc-item"><span class="opc-moves">'+up+dn+'</span><span class="opc-label">'+d+'</span><button class="opc-del" onclick="eliminarOpcion(\'departamento\',\''+d+'\')">Ô£ò</button></div>'; }).join('') || '<div class="opc-empty">Sin departamentos</div>';
+    if (lD) lD.innerHTML = deps.map(function(d, i){ var up = i > 0 ? '<button class="opc-move" title="Subir" onclick="moverDepartamento(\''+d+'\',\'up\')">↑</button>' : '<span class="opc-move-dis"></span>'; var dn = i < deps.length - 1 ? '<button class="opc-move" title="Bajar" onclick="moverDepartamento(\''+d+'\',\'down\')">↓</button>' : '<span class="opc-move-dis"></span>'; return '<div class="opc-item"><span class="opc-moves">'+up+dn+'</span><span class="opc-label">'+d+'</span><button class="opc-del" onclick="eliminarOpcion(\'departamento\',\''+d+'\')">✕</button></div>'; }).join('') || '<div class="opc-empty">Sin departamentos</div>';
 }
 async function moverDepartamento(nombre, direccion) {
     if (!ES_WORKER) { toast('Solo disponible en la web', 'error'); return; }
@@ -1468,7 +1383,7 @@ const RELACION_UBICACION_SEDE = {
     "MARGARITA": ["LA ASUNCION","RATTAN","FIBEX PRO","CERRO MAR","VILLA ROSA","JUAN GRIEGO"],
     "GUARICO": ["SAN JUAN DE LOS MORROS","CENTRO AUTOMOTRIZ VALLE DE LA PASCUA"],
     "YARACUY": ["YARITAGUA"],
-    "ANZOATEGUI": ["OFICINA COMERCIAL PUENTE REAL BARCELONA","OFICINA COMERCIAL REGINA PTO LA CRUZ","OFICINA COMERCIAL SANTA FE DE PE├æALVER","OFICINA COMERCIAL BOCA DE UCHIRE","TORRE FIBEX LECHERIA","PTO PIRITU"]
+    "ANZOATEGUI": ["OFICINA COMERCIAL PUENTE REAL BARCELONA","OFICINA COMERCIAL REGINA PTO LA CRUZ","OFICINA COMERCIAL SANTA FE DE PEÑALVER","OFICINA COMERCIAL BOCA DE UCHIRE","TORRE FIBEX LECHERIA","PTO PIRITU"]
 };
 
 const LISTA_DEPARTAMENTOS = ["ADMINISTRACION","ALMACEN","ATENCION AL CLIENTE","AUDITORIA","ALIADOS INTEGRALES","BIENVENIDA Y FIDELIZACION","CALL CENTER","CDR","CECOM","CLUB FIBEX","COBRANZA","COMERCIALIZA","COMPRAS","CONCILIACION","CONTABILIDAD","DESARROLLO","FINANZAS","GESTION DEL CAMBIO","INGENIERIA","GPS","LA INTERNACIONAL","MERCADEO","MESA DE APOYO","NOC","O&M","OPERACIONES","POSTVENTAS","NEGOCIOS CORPORATIVOS","PROCESOS","RRHH","SALA DE REUNIONES","SEGURIDAD LABORAL","TECNOLOGIA Y SISTEMA","TELEVENTAS","TALLER MECANICO","VGT","VENTAS HOGAR","NIUPROTECTOR","SMARTBUY"];
@@ -1508,7 +1423,6 @@ function showPage(id) {
     if (id === 'usuarios') { cargarUsuarios(); cargarOpciones().then(function(){ renderizarOpciones(); actualizarSelectsDinamicos(); }); }
     if (id === 'correos') { cargarOpciones(); cargarCorreos(); }
     if (id === 'turicopy') { cargarTuriCopy(); }
-    if (id === 'reportes') { cargarReportes(); }
     if (window.innerWidth <= 768) { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('show'); }
 }
 
@@ -1631,16 +1545,16 @@ function renderDashboard() {
     grid.innerHTML = '';
     var TIPO_MAP = {'Desktop':'DESKTOP','Laptop':'LAPTOP','Movil':'CELULAR','Tablet':'TABLET','Impresora':'IMPRESORA','Autopago':'AUTOPAGO','Pantalla':'PANTALLA PUBLICITARIA','Punto de Venta':'PUNTOS DE VENTA'};
     var items = [
-        {ico:'­ƒôï', lbl:'Total', val:total, cls:''},
-        {ico:'­ƒûÑ´©Å', lbl:'Desktop', val:desks, cls:''},
-        {ico:'­ƒÆ╗', lbl:'Laptop', val:laps, cls:''},
-        {ico:'­ƒô▒', lbl:'Movil', val:cells, cls:''},
-        {ico:'­ƒö│', lbl:'Tablet', val:tabs, cls:''},
-        {ico:'­ƒû¿´©Å', lbl:'Impresora', val:imps, cls:''},
-        {ico:'­ƒÅº', lbl:'Autopago', val:autos, cls:''},
-        {ico:'­ƒô║', lbl:'Pantalla', val:pants, cls:''},
-        {ico:'­ƒÅ¬', lbl:'Punto de Venta', val:pdvs, cls:''},
-        {ico:'ÔÜá´©Å', lbl:'Duplicados', val:reps, cls:'alert'}
+        {ico:'📋', lbl:'Total', val:total, cls:''},
+        {ico:'🖥️', lbl:'Desktop', val:desks, cls:''},
+        {ico:'💻', lbl:'Laptop', val:laps, cls:''},
+        {ico:'📱', lbl:'Movil', val:cells, cls:''},
+        {ico:'🔳', lbl:'Tablet', val:tabs, cls:''},
+        {ico:'🖨️', lbl:'Impresora', val:imps, cls:''},
+        {ico:'🏧', lbl:'Autopago', val:autos, cls:''},
+        {ico:'📺', lbl:'Pantalla', val:pants, cls:''},
+        {ico:'🏪', lbl:'Punto de Venta', val:pdvs, cls:''},
+        {ico:'⚠️', lbl:'Duplicados', val:reps, cls:'alert'}
     ];
     items.forEach(function(it) {
         var d = document.createElement('div');
@@ -1687,11 +1601,11 @@ function renderizarTable() {
     var cols = columnasVisibles();
     tbody.innerHTML = '';
     var adm = esAdmin();
-    headerRow.innerHTML = (adm ? '<th class="sticky-check">Sel</th>' : '') + '<th class="sticky-type" onclick="ordenarPor(\'tipo\')">TIPO Ôåò</th>';
+    headerRow.innerHTML = (adm ? '<th class="sticky-check">Sel</th>' : '') + '<th class="sticky-type" onclick="ordenarPor(\'tipo\')">TIPO ↕</th>';
     var sortables = ['usuario','ubicacion','sede','departamento','nombre_pc','serial'];
     cols.forEach(function(c) {
         var click = sortables.includes(c) ? 'onclick="ordenarPor(\''+c+'\')"' : '';
-        headerRow.innerHTML += '<th style="width:140px" '+click+'>'+c.toUpperCase().replace(/_/g,' ')+' Ôåò</th>';
+        headerRow.innerHTML += '<th style="width:140px" '+click+'>'+c.toUpperCase().replace(/_/g,' ')+' ↕</th>';
     });
     headerRow.innerHTML += (adm ? '<th class="sticky-reg" style="width:150px">REGISTRADO POR</th>' : '') + '<th class="sticky-action">GESTION</th>';
     document.getElementById('info_span_tech').colSpan = cols.length + (adm ? 1 : 0);
@@ -1752,11 +1666,11 @@ function prepararEdicion(id) {
     abrirModal(); document.getElementById('edit_id').value=eq.id; document.getElementById('btnDelete').style.display = esAdmin() ? 'block' : 'none';
     var un = eq.ubicacion?String(eq.ubicacion).trim().toUpperCase():""; var sn = eq.sede?String(eq.sede).trim().toUpperCase():""; var tn = eq.tipo?String(eq.tipo).trim().toUpperCase():"";
     if(un) actualizarSedesPorUbicacion(un, sn);
-    COLUMNAS_OFICIALES.forEach(function(c){var el=document.getElementById(c);if(el){if(el.type==='date')el.value=formatToISO(eq[c]);else{var val=eq[c]?String(eq[c]).trim().toUpperCase():"";if(['diadema','mouse','teclado','monitor','bolsos'].includes(c)){val=(val==='SI'||val==='S├ì')?'SI':'NO';el.value=val}else{el.value=val;if(el.tagName==='SELECT'&&el.value===""&&val!==""){var o=document.createElement('option');o.value=val;o.text=val;el.appendChild(o);el.value=val}}}}});
+    COLUMNAS_OFICIALES.forEach(function(c){var el=document.getElementById(c);if(el){if(el.type==='date')el.value=formatToISO(eq[c]);else{var val=eq[c]?String(eq[c]).trim().toUpperCase():"";if(['diadema','mouse','teclado','monitor','bolsos'].includes(c)){val=(val==='SI'||val==='SÍ')?'SI':'NO';el.value=val}else{el.value=val;if(el.tagName==='SELECT'&&el.value===""&&val!==""){var o=document.createElement('option');o.value=val;o.text=val;el.appendChild(o);el.value=val}}}}});
     if(tn==='IMPRESORA'&&eq.modelo&&String(eq.modelo).includes(' - ')){var p=String(eq.modelo).split(' - ');if(document.getElementById('modelo'))document.getElementById('modelo').value=p[0]?p[0].trim().toUpperCase():"";if(document.getElementById('conexion'))document.getElementById('conexion').value=p[1]?p[1].trim().toUpperCase():"";if(document.getElementById('consumible'))document.getElementById('consumible').value=p[2]?p[2].trim().toUpperCase():"";}
     toggleCamposDinamicos(tn);
     COLUMNAS_OFICIALES.forEach(function(c){var el=document.getElementById(c);if(el&&eq[c]&&String(eq[c]).trim()!==""&&String(eq[c]).trim()!=="NO"){el.style.display='block';el.disabled=false}});
-    ['diadema','mouse','teclado','monitor','bolsos'].forEach(function(p){var val=eq[p]?String(eq[p]).trim().toUpperCase():"NO";if(val==="S├ì")val="SI";var extra=false;if(DEP_PERIFERICOS[p]){DEP_PERIFERICOS[p].forEach(function(idD){if(eq[idD]&&String(eq[idD]).trim()!=="")extra=true})}if(extra){val="SI";if(document.getElementById(p))document.getElementById(p).value="SI"}togglePeriferico(p,val);if(DEP_PERIFERICOS[p]&&val==="SI"){DEP_PERIFERICOS[p].forEach(function(idD){var elD=document.getElementById(idD);if(elD){if(elD.type==='date')elD.value=formatToISO(eq[idD]);else elD.value=eq[idD]?String(eq[idD]).trim().toUpperCase():""}})}});
+    ['diadema','mouse','teclado','monitor','bolsos'].forEach(function(p){var val=eq[p]?String(eq[p]).trim().toUpperCase():"NO";if(val==="SÍ")val="SI";var extra=false;if(DEP_PERIFERICOS[p]){DEP_PERIFERICOS[p].forEach(function(idD){if(eq[idD]&&String(eq[idD]).trim()!=="")extra=true})}if(extra){val="SI";if(document.getElementById(p))document.getElementById(p).value="SI"}togglePeriferico(p,val);if(DEP_PERIFERICOS[p]&&val==="SI"){DEP_PERIFERICOS[p].forEach(function(idD){var elD=document.getElementById(idD);if(elD){if(elD.type==='date')elD.value=formatToISO(eq[idD]);else elD.value=eq[idD]?String(eq[idD]).trim().toUpperCase():""}})}});
 }
 
 async function guardarRegistro() {
@@ -1776,18 +1690,18 @@ async function guardarRegistro() {
 function togglePeriferico(p,v){if(!DEP_PERIFERICOS[p])return;DEP_PERIFERICOS[p].forEach(function(id){var el=document.getElementById(id);if(el){el.style.display='block';el.disabled=false}})}
 
 function toggleCamposDinamicos(tipo){
-    COLUMNAS_OFICIALES.forEach(function(c){if(document.getElementById(c))document.getElementById(c).style.display='block'});
+    COLUMNAS_OFICIALES.forEach(function(c){if(document.getElementById(c))document.getElementById(c).style.display='none'});
     var con=document.getElementById('conexion'),cns=document.getElementById('consumible');
-    if(con)con.style.display=(tipo==='IMPRESORA')?'block':'none'; if(cns)cns.style.display=(tipo==='IMPRESORA')?'block':'none';
+    if(con)con.style.display='none'; if(cns)cns.style.display='none';
     var q=[];
     if(tipo==='IMPRESORA') q=['usuario','nombre_pc','os','cpu','memoria_gb','disco','v_android','diadema','f_asig_diadema','mouse','mouse_modelo','f_asig_mouse','teclado','teclado_modelo','f_asig_teclado','monitor','monitor_modelo','f_asig_monitor','bolsos','f_asig_bolsos','ip','mac','password'];
     else if(tipo==='CELULAR'||tipo==='AUTOPAGO'||tipo==='TABLET') q=['diadema','f_asig_diadema','mouse','mouse_modelo','f_asig_mouse','teclado','teclado_modelo','f_asig_teclado','monitor','monitor_modelo','f_asig_monitor','bolsos','f_asig_bolsos','ip','mac','password'];
     else if(tipo==='DESKTOP') q=['v_android','bolsos','f_asig_bolsos','ip','mac','password'];
     else if(tipo==='LAPTOP') q=['v_android','teclado','teclado_modelo','f_asig_teclado','ip','mac','password'];
     else if(tipo==='PANTALLA PUBLICITARIA') q=COLUMNAS_OFICIALES.filter(function(c){return !['ubicacion','sede','nombre_pc','ip','mac','password','tipo','last_update'].includes(c)});
-    else if(tipo==='PUNTOS DE VENTA') q=['usuario','nombre_pc','os','cpu','memoria_gb','disco','ubicacion','sede','ip','mac','password'];
     else q=['ip','mac','password'];
-    q.forEach(function(id){if(document.getElementById(id))document.getElementById(id).style.display='none'});
+    q.forEach(function(id){if(document.getElementById(id))document.getElementById(id).style.display='block'});
+    if(con&&tipo==='IMPRESORA')con.style.display='block'; if(cns&&tipo==='IMPRESORA')cns.style.display='block';
 }
 
 function cerrarModal(){document.getElementById('modal').style.display='none'}
@@ -1801,7 +1715,7 @@ function toggleAllChecks(src){document.querySelectorAll('.rowCheck').forEach(fun
 // ===== CHARTS =====
 function toggleCharts(){
     var area=document.getElementById('chartArea'),arrow=document.getElementById('chartArrow');
-    if(area.classList.contains('open')){area.classList.remove('open');arrow.innerText='Ôû╝'}else{area.classList.add('open');arrow.innerText='Ôû▓';actualizarGraficas()}
+    if(area.classList.contains('open')){area.classList.remove('open');arrow.innerText='▼'}else{area.classList.add('open');arrow.innerText='▲';actualizarGraficas()}
 }
 
 function generarColores(n){var c=[];for(var i=0;i<n;i++){var h=Math.floor(Math.random()*360);c.push('hsla('+h+',70%,60%,0.8)')}return c}
@@ -2010,7 +1924,7 @@ function renderListaUsuarios() {
             '</div>' +
             '<p class="user-name">' + (u.nombre || 'Sin nombre') + '</p>' +
             '<p class="user-email">' + u.email + '</p>' +
-            '<p class="user-role">' + (esAdminU ? '­ƒææ Administrador' : '­ƒæñ Usuario') + '</p>' +
+            '<p class="user-role">' + (esAdminU ? '👑 Administrador' : '👤 Usuario') + '</p>' +
             '<div class="user-actions">' +
                 (esMismo ? '<span style="font-size:11px;color:var(--text-3);">Tu cuenta</span>' :
                     '<button class="btn btn-sm btn-primary" onclick="editarUsuario(\'' + u.email + '\')">Editar</button>' +
@@ -2164,4 +2078,3 @@ window.onload = function() {
 };
 </script>
 </body>
-</html>
