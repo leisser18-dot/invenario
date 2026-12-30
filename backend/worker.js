@@ -2,7 +2,7 @@
 // Sirve la app estatica (ASSETS) y gestiona los usuarios en KV.
 // Solo acepta peticiones cuyo Origin sea este mismo dominio.
 
-const ORIGEN_PERMITIDO = 'https://invenario.leisser-18.workers.dev';
+// Origen permitido se valida dinamicamente (mismo origen del worker + localhost).
 
 const USUARIOS_INICIALES = [
     { email: 'lcsanchez@fibextelecom.net', pass: 'Chachi1511*-', nombre: 'Luis Sanchez', rol: 'ADMIN', estado: 'ACTIVO' },
@@ -62,11 +62,12 @@ async function leerBody(req) {
 
 function esOrigenPermitido(req) {
     const origin = req.headers.get('Origin') || '';
-    if (origin === ORIGEN_PERMITIDO) return true;
-    // Desarrollo local: permite probar la API con `wrangler dev` sin tocar produccion.
+    const selfOrigin = new URL(req.url).origin;
+    // Permite el propio dominio del worker (cualquier subdominio donde se despliegue) y localhost.
+    if (origin === selfOrigin) return true;
     if (origin && (origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:'))) return true;
     const referer = req.headers.get('Referer') || '';
-    if (referer.startsWith(ORIGEN_PERMITIDO)) return true;
+    if (referer && referer.startsWith(selfOrigin)) return true;
     if (referer.startsWith('http://localhost:') || referer.startsWith('http://127.0.0.1:')) return true;
     return false;
 }

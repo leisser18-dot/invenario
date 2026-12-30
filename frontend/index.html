@@ -784,12 +784,12 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3Caz3nzo3Z3BJS1tb5
 let DATA_LOCAL = [], FILTRO_TIPO = "", SOLO_REPETIDOS = false, CATEGORIA_FILTER = "";
 let chartT = null, chartS = null, chartM = null, SORT_COL = "", SORT_ASC = true;
 
-const ORIGEN_WORKER = 'https://invenario.leisser-18.workers.dev';
+const ORIGEN_WORKER = 'https://inventario.soport.workers.dev';
 // En localhost (wrangler dev) la app la sirve el propio worker, asi que las
 // llamadas API van al mismo origen en lugar de a produccion.
 const ES_LOCALHOST = (typeof location !== 'undefined') && (location.hostname === 'localhost' || location.hostname === '127.0.0.1');
-const ES_WORKER = ES_LOCALHOST || (typeof location !== 'undefined' && location.origin === ORIGEN_WORKER);
-const API_BASE = ES_LOCALHOST ? location.origin : ORIGEN_WORKER;
+const ES_WORKER = ES_LOCALHOST || (typeof location !== 'undefined' && location.hostname.endsWith('.workers.dev'));
+const API_BASE = ES_WORKER ? location.origin : ORIGEN_WORKER;
 async function apiUsuarios(accion, datos) {
     try {
         var r = await fetch(API_BASE + '/api/usuarios/' + accion, {

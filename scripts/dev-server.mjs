@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, '..', 'frontend');
 const PORT = process.env.PORT || 8787;
-const WORKER_ORIGIN = process.env.WORKER_ORIGIN || 'https://invenario.leisser-18.workers.dev';
+const WORKER_ORIGIN = process.env.WORKER_ORIGIN || 'https://inventario.soport.workers.dev';
 
 const MIME = {
   '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8',
