@@ -6,12 +6,12 @@
     "enabled": true
   },
   "assets": {
-    "directory": "inventario"
+    "directory": "frontend"
   },
   "compatibility_flags": [
     "nodejs_compat"
   ],
-  "main": "src/worker.js",
+  "main": "backend/worker.js",
   "kv_namespaces": [
     {
       "binding": "USUARIOS",

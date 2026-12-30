@@ -403,6 +403,7 @@ tbody tr:hover td { background: rgba(255,255,255,0.03); }
     <div class="nav-item" data-page="cat-pdv" onclick="filtrarCategoria('PUNTOS DE VENTA')"><span class="ico">🏪</span> Puntos de Venta <span class="badge" id="catPdv">0</span></div>
     <div class="nav-section">Herramientas</div>
     <div class="nav-item" data-page="graficos" onclick="showPage('graficos')"><span class="ico">📈</span> Estadisticas</div>
+    <div class="nav-item" data-page="reportes" onclick="showPage('reportes')"><span class="ico">📋</span> Reportes</div>
     <div class="nav-item" id="navImportar" onclick="document.getElementById('importFile').click()"><span class="ico">📥</span> Importar</div>
     <div class="nav-item" onclick="exportarExcelConImagen()"><span class="ico">📊</span> Exportar Excel</div>
     <div class="nav-item" id="navUsuarios" data-page="usuarios" onclick="showPage('usuarios')" style="display:none;"><span class="ico">👤</span> Gestion de Usuarios</div>
@@ -477,7 +478,7 @@ tbody tr:hover td { background: rgba(255,255,255,0.03); }
         <div style="font-size:18px;font-weight:700;margin-bottom:16px;">Estadisticas del Inventario</div>
         <div class="chart-grid">
             <div class="chart-box" style="height:300px;"><canvas id="chartTipoFull"></canvas></div>
-            <div class="chart-box" style="height:300px;"><canvas id="chartSedeFull"></canvas></div>
+            <div class="chart-box" style="min-height:300px;height:300px;"><canvas id="chartSedeFull"></canvas></div>
             <div class="chart-box" style="height:300px;"><canvas id="chartMarcaFull"></canvas></div>
         </div>
         <div style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;" id="statsBreakdown"></div>
@@ -605,6 +606,29 @@ tbody tr:hover td { background: rgba(255,255,255,0.03); }
                     <th>ACCIONES</th>
                 </tr></thead>
                 <tbody id="tcTable"></tbody>
+            </table>
+        </div>
+    </div>
+    <!-- PAGE: REPORTES -->
+    <div class="page" id="page-reportes" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+            <div>
+                <div style="font-size:18px;font-weight:700;">Reportes</div>
+                <div style="font-size:11px;color:var(--text-3);margin-top:2px;">Ultimos equipos registrados (inventario general), agrupados por semana o por mes</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-ghost" id="repPeriodoSemana" onclick="setReportPeriodo('semana')">Semana</button>
+                <button class="btn btn-ghost" id="repPeriodoMes" onclick="setReportPeriodo('mes')">Mes</button>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr>
+                    <th>PERIODO</th>
+                    <th>CANTIDAD</th>
+                    <th>TIPO</th>
+                </tr></thead>
+                <tbody id="repTable"></tbody>
             </table>
         </div>
     </div>
@@ -978,6 +1002,90 @@ async function cargarTuriCopy(forzar) {
 function tcBadge() {
     var b = document.getElementById('tcBadgeTotal');
     if (b) b.textContent = TC_LISTA.length;
+}
+// ===== MODULO REPORTES =====
+var REPORTE_PERIODO = 'semana';
+function setReportPeriodo(p) {
+    REPORTE_PERIODO = p || 'semana';
+    var b1 = document.getElementById('repPeriodoSemana');
+    var b2 = document.getElementById('repPeriodoMes');
+    if (b1) b1.classList.toggle('active', REPORTE_PERIODO === 'semana');
+    if (b2) b2.classList.toggle('active', REPORTE_PERIODO === 'mes');
+    renderReportes();
+}
+function inicioSemanaISO(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return null;
+    d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+    d.setUTCHours(0,0,0,0);
+    return d.toISOString().slice(0,10);
+}
+function fechaDeRegistro(v) {
+    if (!v) return null;
+    if (v instanceof Date) return isNaN(v.getTime()) ? null : v;
+    var s = String(v).trim();
+    if (!s) return null;
+    var d = new Date(s);
+    if (!isNaN(d.getTime())) return d;
+    var m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+    if (m) {
+        var y = parseInt(m[3],10); if (y < 100) y += 2000;
+        return new Date(Date.UTC(y, parseInt(m[1],10)-1, parseInt(m[2],10)));
+    }
+    return null;
+}
+function periodoEtiqueta(key, periodo) {
+    if (periodo === 'semana') {
+        var s = new Date(key + 'T00:00:00Z');
+        var e = new Date(s.getTime() + 6*24*3600*1000);
+        var fmt = function(dt){ return dt.toLocaleDateString('es-CO',{day:'2-digit',month:'2-digit',year:'numeric', timeZone:'UTC'}); };
+        return fmt(s) + ' - ' + fmt(e);
+    } else {
+        var d = new Date(key + '-01T00:00:00Z');
+        return d.toLocaleDateString('es-CO',{month:'long',year:'numeric', timeZone:'UTC'});
+    }
+}
+function renderReportes() {
+    var tbody = document.getElementById('repTable');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+    var src = (typeof DATA_LOCAL !== 'undefined' && Array.isArray(DATA_LOCAL)) ? DATA_LOCAL : [];
+    var grupos = {};
+    src.forEach(function(r){
+        if (!r) return;
+        var d = fechaDeRegistro(r.last_update);
+        if (!d) return;
+        var iso = d.toISOString();
+        var key = (REPORTE_PERIODO === 'semana') ? inicioSemanaISO(iso) : iso.slice(0,7);
+        if (!key) return;
+        if (!grupos[key]) grupos[key] = [];
+        grupos[key].push(r);
+    });
+    var keys = Object.keys(grupos).sort().reverse();
+    if (!keys.length) {
+        tbody.innerHTML = '<tr><td colspan="3" style="color:var(--text-3);padding:14px;">No hay registros con fecha para mostrar.</td></tr>';
+        return;
+    }
+    keys.forEach(function(key){
+        var rs = grupos[key];
+        var etiqueta = periodoEtiqueta(key, REPORTE_PERIODO);
+        var porTipo = {};
+        rs.forEach(function(r){
+            var tipo = (r.tipo ? String(r.tipo).trim() : '') || 'Sin tipo';
+            porTipo[tipo] = (porTipo[tipo] || 0) + 1;
+        });
+        var tipos = Object.keys(porTipo).sort().map(function(t){ return t + ': ' + porTipo[t]; }).join(', ');
+        var tr = document.createElement('tr');
+        var td1 = document.createElement('td'); td1.textContent = etiqueta;
+        var td2 = document.createElement('td'); td2.textContent = String(rs.length);
+        var td3 = document.createElement('td'); td3.textContent = tipos;
+        tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+        tbody.appendChild(tr);
+    });
+    var b1 = document.getElementById('repPeriodoSemana');
+    var b2 = document.getElementById('repPeriodoMes');
+    if (b1) b1.classList.toggle('active', REPORTE_PERIODO === 'semana');
+    if (b2) b2.classList.toggle('active', REPORTE_PERIODO === 'mes');
 }
 function setCategoriaTuriCopy(cat) {
     TC_CAT = cat || '';
@@ -1421,6 +1529,7 @@ function showPage(id) {
     if (id === 'usuarios') { cargarUsuarios(); cargarOpciones().then(function(){ renderizarOpciones(); actualizarSelectsDinamicos(); }); }
     if (id === 'correos') { cargarOpciones(); cargarCorreos(); }
     if (id === 'turicopy') { cargarTuriCopy(); }
+    if (id === 'reportes') { if (!DATA_LOCAL || !DATA_LOCAL.length) { cargarDesdeNube(true).then(function(){ renderReportes(); }); } else { renderReportes(); } }
     if (window.innerWidth <= 768) { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('show'); }
 }
 
@@ -1728,12 +1837,15 @@ function actualizarGraficas(){
 }
 
 function renderGraficosFull(){
-    var tC={},sC={},mC={};DATA_LOCAL.forEach(function(d){if(d.tipo)tC[d.tipo]=(tC[d.tipo]||0)+1;if(d.sede)sC[d.sede]=(sC[d.sede]||0)+1;var m=d.marca?String(d.marca).trim():"SIN MARCA";if(!m||m==="-"||m==="S/N")m="SIN MARCA";mC[m]=(mC[m]||0)+1});
+    var tC={},sC={},mC={};DATA_LOCAL.forEach(function(d){if(d.tipo)tC[d.tipo]=(tC[d.tipo]||0)+1;var ub=(d.ubicacion?String(d.ubicacion).trim():"")||"SIN UBICACION";sC[ub]=(sC[ub]||0)+1;var m=d.marca?String(d.marca).trim():"SIN MARCA";if(!m||m==="-"||m==="S/N")m="SIN MARCA";mC[m]=(mC[m]||0)+1});
     if(chartT)chartT.destroy();if(chartS)chartS.destroy();if(chartM)chartM.destroy();
     var lt=Object.keys(tC);
     chartT=new Chart(document.getElementById('chartTipoFull'),{type:'doughnut',data:{labels:lt,datasets:[{data:Object.values(tC),backgroundColor:generarColores(lt.length),borderColor:'#0f1629',borderWidth:2}]},options:{maintainAspectRatio:false,plugins:{title:{display:true,text:'EQUIPOS POR TIPO',color:'#e8edf5',font:{size:14}},legend:{labels:{color:'#94a3b8',font:{size:11}}}}}});
-    var ls=Object.keys(sC);
-    chartS=new Chart(document.getElementById('chartSedeFull'),{type:'bar',data:{labels:ls,datasets:[{label:'Activos',data:Object.values(sC),backgroundColor:generarColores(ls.length),borderRadius:4}]},options:{maintainAspectRatio:false,plugins:{title:{display:true,text:'ACTIVOS POR SEDE',color:'#e8edf5',font:{size:14}},legend:{display:false}},scales:{x:{ticks:{color:'#94a3b8'}},y:{ticks:{color:'#94a3b8'}}}}});
+    var sedeEntries = Object.entries(sC).sort(function(a,b){ return b[1]-a[1]; });
+    var sedeBox = document.getElementById('chartSedeFull').parentElement; sedeBox.style.height = Math.max(300, sedeEntries.length * 28 + 80) + 'px';
+    var ls = sedeEntries.map(function(x){ return x[0]; });
+    var vs = sedeEntries.map(function(x){ return x[1]; });
+    chartS=new Chart(document.getElementById('chartSedeFull'),{type:'bar',data:{labels:ls,datasets:[{label:'Activos',data:vs,backgroundColor:generarColores(ls.length),borderRadius:4}]},options:{indexAxis:'y',maintainAspectRatio:false,plugins:{title:{display:true,text:'ACTIVOS POR UBICACION',color:'#e8edf5',font:{size:14}},legend:{display:false},tooltip:{callbacks:{label:function(ctx){return ' Total: '+ctx.parsed.x;}}}},scales:{x:{beginAtZero:true,ticks:{color:'#94a3b8',precision:0}},y:{ticks:{color:'#94a3b8',autoSkip:false}}}},plugins:[{id:'barValues',afterDatasetsDraw:function(chart){var ctx=chart.ctx;chart.data.datasets.forEach(function(dataset,i){var meta=chart.getDatasetMeta(i);meta.data.forEach(function(bar,idx){var val=dataset.data[idx];ctx.save();ctx.fillStyle='#e8edf5';ctx.font='11px sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(val, bar.x+6, bar.y);ctx.restore();});});}}]});
     var sm=Object.entries(mC).sort(function(a,b){return b[1]-a[1]}).slice(0,10);
     chartM=new Chart(document.getElementById('chartMarcaFull'),{type:'bar',data:{labels:sm.map(function(x){return x[0]}),datasets:[{label:'Equipos',data:sm.map(function(x){return x[1]}),backgroundColor:generarColores(sm.length),borderRadius:4}]},options:{maintainAspectRatio:false,plugins:{title:{display:true,text:'EQUIPOS POR MARCA',color:'#e8edf5',font:{size:14}},legend:{display:false}},scales:{x:{ticks:{color:'#94a3b8',maxRotation:45,minRotation:0}},y:{ticks:{color:'#94a3b8'}}}}});
 
