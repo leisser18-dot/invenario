@@ -1361,8 +1361,9 @@ async function importarTuriCopyExcel(input) {
     r.readAsArrayBuffer(f);
 }
 
+var OPCIONES_DATA = null;
 async function cargarOpciones() {
-    if (!ES_WORKER) return;
+    if (!ES_WORKER) { OPCIONES_DATA = { ubicaciones: RELACION_UBICACION_SEDE, departamentos: LISTA_DEPARTAMENTOS }; return OPCIONES_DATA; }
     try {
         var r = await apiOpciones('listar', {});
         if (r.ok) OPCIONES_DATA = r.opciones;
